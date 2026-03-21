@@ -3,10 +3,10 @@
   "displayName": "GM Object Name Checker",
   "description": "Flags C/C++ function and variable names whose length exceeds a configurable limit.",
   "version": "0.0.1",
-  "publisher": "your-publisher-name",
+  "publisher": "mozhang_guo",
   "license": "MIT",
   "engines": {
-    "vscode": "^1.110.0"
+    "vscode": "^1.107.0"
   },
   "categories": [
     "Linters",
@@ -36,6 +36,41 @@
           "type": "boolean",
           "default": true,
           "description": "Enable checking of variable names."
+        },
+        "gmObjectNameChecker.enablePrefixRules": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable GM naming prefix validation for local and global variables."
+        },
+        "gmObjectNameChecker.localScalarPrefix": {
+          "type": "string",
+          "default": "Le",
+          "description": "Required prefix for local scalar/single-object variables."
+        },
+        "gmObjectNameChecker.localPointerPrefix": {
+          "type": "string",
+          "default": "Lp",
+          "description": "Required prefix for local pointer variables."
+        },
+        "gmObjectNameChecker.localArrayPrefix": {
+          "type": "string",
+          "default": "La",
+          "description": "Required prefix for local array variables."
+        },
+        "gmObjectNameChecker.globalScalarPrefix": {
+          "type": "string",
+          "default": "Ve",
+          "description": "Required prefix for global scalar/single-object variables."
+        },
+        "gmObjectNameChecker.globalPointerPrefix": {
+          "type": "string",
+          "default": "Vp",
+          "description": "Required prefix for global pointer variables."
+        },
+        "gmObjectNameChecker.globalArrayPrefix": {
+          "type": "string",
+          "default": "Va",
+          "description": "Required prefix for global array variables."
         }
       }
     }
@@ -55,15 +90,15 @@
     "test": "vscode-test"
   },
   "devDependencies": {
-    "@types/vscode": "^1.110.0",
     "@types/mocha": "^10.0.10",
     "@types/node": "22.x",
-    "typescript-eslint": "^8.56.1",
-    "eslint": "^9.39.3",
+    "@types/vscode": "^1.110.0",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2",
     "esbuild": "^0.27.3",
+    "eslint": "^9.39.3",
     "npm-run-all": "^4.1.5",
     "typescript": "^5.9.3",
-    "@vscode/test-cli": "^0.0.12",
-    "@vscode/test-electron": "^2.5.2"
+    "typescript-eslint": "^8.56.1"
   }
 }
